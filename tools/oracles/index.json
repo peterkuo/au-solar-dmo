@@ -1,0 +1,892 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "au-solar-dmo",
+  "cases": [
+    {
+      "id": "AU-DMO-01-AUSGRID-SOLAR-DEFAULT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AER-DMO-2026-27-Ausgrid-1899AUD-3900kWh",
+        "ATO-Residential-Solar-FiT-GST-Free"
+      ],
+      "input": {
+        "zone": "ausgrid",
+        "selectedPlan": "solar",
+        "importKwh": "3900",
+        "exportKwh": "4500",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "modelKwh": "3900",
+        "officialRefCents": "189900",
+        "refGrossCents": "189909",
+        "refGstCents": "17264",
+        "solarSupplyCents": "52925",
+        "solarUsageCents": "118950",
+        "solarGrossCents": "171875",
+        "solarGstCents": "15625",
+        "solarFitCreditCents": "45000",
+        "solarNetRawCents": "126875",
+        "solarNetPayableCents": "126875",
+        "solarCreditCarryoverCents": "0",
+        "solarQuarterlyNetCents": "31719",
+        "solarMonthlyNetCents": "10573",
+        "solarVsRefBps": "-949",
+        "lowGrossCents": "143500",
+        "lowFitCreditCents": "15750",
+        "lowNetRawCents": "127750",
+        "lowVsRefBps": "-2443",
+        "breakEvenExportKwh": "4366",
+        "breakEvenStatus": "0",
+        "cheapestNetRawCents": "126875",
+        "savingsVsRunnerUpCents": "875",
+        "bestSavingsVsRefCents": "63034",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "Solar: 365*145.00c = 52,925c + 3,900*30.50c = 118,950c -> Gross 171,875c (A$1,718.75), GST = round(171875/11) = 15,625c; FiT = 4,500*10.00c = 45,000c -> Net A$1,268.75/yr",
+        "Low-Usage: 365*110.00c = 40,150c + 3,900*26.50c = 103,350c -> Gross 143,500c; FiT = 4,500*3.50c = 15,750c -> Net A$1,277.50/yr",
+        "Break-even = ceil((171875 - 143500)*100 / (1000 - 350)) = ceil(2837500/650) = 4,366 kWh/yr; Solar wins by A$8.75/yr"
+      ]
+    },
+    {
+      "id": "AU-DMO-02-AUSGRID-NO-SOLAR",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AER-DMO-2026-27-Ausgrid-1899AUD-3900kWh"
+      ],
+      "input": {
+        "zone": "ausgrid",
+        "selectedPlan": "low",
+        "importKwh": "3900",
+        "exportKwh": "0",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "selectedGrossCents": "143500",
+        "selectedFitCreditCents": "0",
+        "selectedNetPayableCents": "143500",
+        "selectedGstCents": "13045",
+        "selectedVsRefBps": "-2443",
+        "cheapestNetRawCents": "143500",
+        "savingsVsRunnerUpCents": "28375",
+        "bestSavingsVsRefCents": "46409",
+        "breakEvenExportKwh": "4366",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "No solar export (0 kWh): Low-Usage A$1,435.00 beats Solar A$1,718.75 by A$283.75/yr and Ausgrid DMO A$1,899.09 by A$464.09/yr"
+      ]
+    },
+    {
+      "id": "AU-DMO-03-AUSGRID-REF-SELECTED",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AER-DMO-2026-27-Ausgrid-1899AUD-3900kWh"
+      ],
+      "input": {
+        "zone": "ausgrid",
+        "selectedPlan": "ref",
+        "importKwh": "3900",
+        "exportKwh": "0",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "selectedSupplyCents": "60674",
+        "selectedUsageCents": "129235",
+        "selectedGrossCents": "189909",
+        "selectedGstCents": "17264",
+        "selectedFitCreditCents": "0",
+        "selectedNetPayableCents": "189909",
+        "selectedVsRefBps": "0",
+        "selectedVsCheapestCents": "46409",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Ausgrid DMO Figure 2.1 4-decimal flat ceiling: 365*166.2289c = 60,674c + 3,900*33.1372c = 129,235c = 189,909c (A$1,899.09 vs A$1,899 official cap); 10% GST = 17,264c"
+      ]
+    },
+    {
+      "id": "AU-DMO-04-ENERGEX-QLD-4600",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AER-DMO-2026-27-Energex-1988AUD-4600kWh"
+      ],
+      "input": {
+        "zone": "energex",
+        "selectedPlan": "solar",
+        "importKwh": "4600",
+        "exportKwh": "5500",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "modelKwh": "4600",
+        "officialRefCents": "198800",
+        "refSupplyCents": "70086",
+        "refUsageCents": "128682",
+        "refGrossCents": "198768",
+        "refGstCents": "18070",
+        "solarGrossCents": "193225",
+        "solarNetPayableCents": "138225",
+        "solarVsRefBps": "-280",
+        "lowGrossCents": "162050",
+        "lowNetPayableCents": "142800",
+        "lowVsRefBps": "-1849",
+        "breakEvenExportKwh": "4797",
+        "savingsVsRunnerUpCents": "4575",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "Energex DMO 4,600 kWh: Ref 198,788c (vs A$1,988 cap); Solar 193,225c - 55,000c = 138,225c; Low 162,050c - 19,250c = 142,800c; Break-even = ceil(3117500/650) = 4,797 kWh"
+      ]
+    },
+    {
+      "id": "AU-DMO-05-SAPN-SA-4000",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AER-DMO-2026-27-SAPN-2334AUD-4000kWh"
+      ],
+      "input": {
+        "zone": "sapn",
+        "selectedPlan": "low",
+        "importKwh": "4000",
+        "exportKwh": "3000",
+        "solarSupplyCents": "155.00",
+        "solarUsageCents": "38.00",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "120.00",
+        "lowUsageCents": "34.00",
+        "lowFitCents": "3.00"
+      },
+      "expected": {
+        "modelKwh": "4000",
+        "officialRefCents": "233400",
+        "refSupplyCents": "65719",
+        "refUsageCents": "167641",
+        "refGrossCents": "233360",
+        "solarGrossCents": "208575",
+        "solarNetPayableCents": "178575",
+        "solarVsRefBps": "-1064",
+        "lowGrossCents": "179800",
+        "lowNetPayableCents": "170800",
+        "lowVsRefBps": "-2296",
+        "breakEvenExportKwh": "4111",
+        "savingsVsRunnerUpCents": "7775",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "SA Power Networks 4,000 kWh: Ref 233,417c (vs A$2,334 cap); Solar net 178,575c; Low net 170,800c; Break-even = ceil(2877500/700) = 4,111 kWh"
+      ]
+    },
+    {
+      "id": "AU-DMO-06-VIC-CITIPOWER-VDO",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "ESC-VDO-2026-27-CitiPower-121.14c-25.96c-1481AUD"
+      ],
+      "input": {
+        "zone": "citipower",
+        "selectedPlan": "ref",
+        "importKwh": "4000",
+        "exportKwh": "3000",
+        "solarSupplyCents": "115.00",
+        "solarUsageCents": "24.50",
+        "solarFitCents": "8.00",
+        "lowSupplyCents": "95.00",
+        "lowUsageCents": "21.50",
+        "lowFitCents": "2.00"
+      },
+      "expected": {
+        "isVdo": "1",
+        "officialRefCents": "148100",
+        "refSupplyCents": "44216",
+        "refUsageCents": "103840",
+        "refGrossCents": "148056",
+        "refGstCents": "13460",
+        "solarNetPayableCents": "115975",
+        "lowNetPayableCents": "114675",
+        "breakEvenExportKwh": "3217",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "ESC VDO CitiPower 2026-27 exact flat tariff: 365*121.14c = 44,216c + 4,000*25.96c = 103,840c = 148,056c (A$1,480.56 -> A$1,481)"
+      ]
+    },
+    {
+      "id": "AU-DMO-07-VIC-POWERCOR-VDO",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "ESC-VDO-2026-27-Powercor-138.05c-28.22c-1633AUD"
+      ],
+      "input": {
+        "zone": "powercor",
+        "selectedPlan": "solar",
+        "importKwh": "4000",
+        "exportKwh": "4000",
+        "solarSupplyCents": "130.00",
+        "solarUsageCents": "27.00",
+        "solarFitCents": "8.00",
+        "lowSupplyCents": "105.00",
+        "lowUsageCents": "24.00",
+        "lowFitCents": "2.00"
+      },
+      "expected": {
+        "isVdo": "1",
+        "officialRefCents": "163300",
+        "refSupplyCents": "50388",
+        "refUsageCents": "112880",
+        "refGrossCents": "163268",
+        "solarNetPayableCents": "123450",
+        "lowNetPayableCents": "126325",
+        "breakEvenExportKwh": "3521",
+        "savingsVsRunnerUpCents": "2875",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "ESC VDO Powercor 2026-27 exact flat tariff: 365*138.05c = 50,388c + 4,000*28.22c = 112,880c = 163,268c (A$1,632.68 -> A$1,633); Solar beats Low at 4,000 kWh export"
+      ]
+    },
+    {
+      "id": "AU-DMO-08-BREAKEVEN-BELOW-4365",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AU-BreakEven-Boundary-4365"
+      ],
+      "input": {
+        "zone": "ausgrid",
+        "selectedPlan": "solar",
+        "importKwh": "3900",
+        "exportKwh": "4365",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "solarNetPayableCents": "128225",
+        "lowNetPayableCents": "128222",
+        "breakEvenExportKwh": "4366",
+        "savingsVsRunnerUpCents": "3",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "At 4,365 kWh (1 kWh below break-even): Solar A$1,282.25 vs Low A$1,282.22 -> Low wins by 3c"
+      ]
+    },
+    {
+      "id": "AU-DMO-09-BREAKEVEN-AT-4366",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AU-BreakEven-Boundary-4366"
+      ],
+      "input": {
+        "zone": "ausgrid",
+        "selectedPlan": "solar",
+        "importKwh": "3900",
+        "exportKwh": "4366",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "solarNetPayableCents": "128215",
+        "lowNetPayableCents": "128219",
+        "breakEvenExportKwh": "4366",
+        "savingsVsRunnerUpCents": "4",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "At exact CEIL break-even 4,366 kWh: Solar A$1,282.15 vs Low A$1,282.19 -> Solar wins by 4c"
+      ]
+    },
+    {
+      "id": "AU-DMO-10-HIGH-SOLAR-CREDIT-CARRYOVER",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "ATO-Residential-Solar-FiT-Credit-Carryover"
+      ],
+      "input": {
+        "zone": "ausgrid",
+        "selectedPlan": "solar",
+        "importKwh": "1500",
+        "exportKwh": "12000",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "12.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "selectedGrossCents": "98675",
+        "selectedGstCents": "8970",
+        "selectedFitCreditCents": "144000",
+        "selectedNetRawCents": "-45325",
+        "selectedNetPayableCents": "0",
+        "selectedCreditCarryoverCents": "45325",
+        "selectedQuarterlyNetCents": "0",
+        "selectedMonthlyNetCents": "0",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "Solar gross A$986.75 (GST A$89.70 on grid imports unchanged), FiT A$1,440.00 -> Net Payable floors at A$0.00 with A$453.25 credit carryover"
+      ]
+    },
+    {
+      "id": "AU-DMO-11-ZERO-IMPORT-ZERO-EXPORT",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AU-Zero-Usage-Supply-Only"
+      ],
+      "input": {
+        "zone": "citipower",
+        "selectedPlan": "low",
+        "importKwh": "0",
+        "exportKwh": "0",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "refGrossCents": "44216",
+        "solarGrossCents": "52925",
+        "lowGrossCents": "40150",
+        "selectedUsageCents": "0",
+        "selectedFitCreditCents": "0",
+        "selectedNetPayableCents": "40150",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "At 0 kWh import & 0 kWh export, only 365-day daily supply charges apply: Low A$401.50 < CitiPower VDO A$442.16 < Solar A$529.25"
+      ]
+    },
+    {
+      "id": "AU-DMO-12-EXACT-TIE-ALL-PLANS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AU-Exact-Tie-Break"
+      ],
+      "input": {
+        "zone": "citipower",
+        "selectedPlan": "solar",
+        "importKwh": "4000",
+        "exportKwh": "0",
+        "solarSupplyCents": "121.14",
+        "solarUsageCents": "25.96",
+        "solarFitCents": "0.00",
+        "lowSupplyCents": "121.14",
+        "lowUsageCents": "25.96",
+        "lowFitCents": "0.00"
+      },
+      "expected": {
+        "refNetRawCents": "148056",
+        "solarNetRawCents": "148056",
+        "lowNetRawCents": "148056",
+        "savingsVsRunnerUpCents": "0",
+        "breakEvenStatus": "1",
+        "breakEvenExportKwh": "0",
+        "cheapestCode": "3"
+      },
+      "derivation": [
+        "Identical rates across all 3 plans -> exact tie at A$1,480.56 (cheapestCode = 3)"
+      ]
+    },
+    {
+      "id": "AU-DMO-13-SOLAR-ALREADY-CHEAPER-AT-ZERO",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AU-BreakEven-Status-1"
+      ],
+      "input": {
+        "zone": "ausgrid",
+        "selectedPlan": "solar",
+        "importKwh": "3900",
+        "exportKwh": "1000",
+        "solarSupplyCents": "100.00",
+        "solarUsageCents": "25.00",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "120.00",
+        "lowUsageCents": "28.00",
+        "lowFitCents": "3.00"
+      },
+      "expected": {
+        "solarGrossCents": "134000",
+        "lowGrossCents": "153000",
+        "breakEvenStatus": "1",
+        "breakEvenExportKwh": "0",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "Solar gross A$1,340.00 <= Low gross A$1,530.00 AND higher FiT -> Solar wins immediately at 0 kWh export (breakEvenStatus = 1)"
+      ]
+    },
+    {
+      "id": "AU-DMO-14-NO-BREAKEVEN-LOWER-FIT",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AU-BreakEven-Status-2"
+      ],
+      "input": {
+        "zone": "ausgrid",
+        "selectedPlan": "low",
+        "importKwh": "3900",
+        "exportKwh": "5000",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "2.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "5.00"
+      },
+      "expected": {
+        "breakEvenStatus": "2",
+        "breakEvenExportKwh": "0",
+        "cheapestCode": "1"
+      },
+      "derivation": [
+        "Solar has higher gross cost AND lower FiT (2.00c < 5.00c) -> no export volume can beat Low-Usage (breakEvenStatus = 2)"
+      ]
+    },
+    {
+      "id": "AU-DMO-15-REF-WINS-EXPENSIVE-MARKET",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "ESC-VDO-2026-27-Safety-Net-Wins"
+      ],
+      "input": {
+        "zone": "citipower",
+        "selectedPlan": "ref",
+        "importKwh": "4000",
+        "exportKwh": "0",
+        "solarSupplyCents": "160.00",
+        "solarUsageCents": "35.00",
+        "solarFitCents": "5.00",
+        "lowSupplyCents": "150.00",
+        "lowUsageCents": "32.00",
+        "lowFitCents": "3.00"
+      },
+      "expected": {
+        "refNetRawCents": "148056",
+        "solarGrossCents": "198400",
+        "lowGrossCents": "182750",
+        "solarVsRefBps": "3396",
+        "bestSavingsVsRefCents": "0",
+        "cheapestCode": "2"
+      },
+      "derivation": [
+        "Both market quotes exceed CitiPower VDO A$1,480.56 (+33.96% and +23.40% above VDO) -> VDO Reference wins (cheapestCode = 2)"
+      ]
+    },
+    {
+      "id": "AU-DMO-16-MAX-BOUNDARY-30000-KWH",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AU-Max-30000-kWh-Boundary"
+      ],
+      "input": {
+        "zone": "sapn",
+        "selectedPlan": "low",
+        "importKwh": "30000",
+        "exportKwh": "30000",
+        "solarSupplyCents": "145.00",
+        "solarUsageCents": "30.50",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "110.00",
+        "lowUsageCents": "26.50",
+        "lowFitCents": "3.50"
+      },
+      "expected": {
+        "refGrossCents": "1323028",
+        "solarNetRawCents": "667925",
+        "lowNetRawCents": "730150",
+        "breakEvenExportKwh": "20427",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "Max 30,000 kWh import & export in SA: Solar A$6,679.25 beats Low A$7,301.50 and SAPN DMO A$13,230.28; break-even = ceil(13277500/650) = 20,427 kWh"
+      ]
+    },
+    {
+      "id": "AU-DMO-17-SAPN-4DECIMAL-BEATS-MARKET",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "AER-DMO-2026-27-Figure-2.1-SAPN-180.0512c-41.9103c"
+      ],
+      "input": {
+        "zone": "sapn",
+        "selectedPlan": "ref",
+        "importKwh": "4000",
+        "exportKwh": "0",
+        "solarSupplyCents": "180.10",
+        "solarUsageCents": "41.91",
+        "solarFitCents": "0.00",
+        "lowSupplyCents": "180.10",
+        "lowUsageCents": "41.91",
+        "lowFitCents": "0.00"
+      },
+      "expected": {
+        "refSupplyCents": "65719",
+        "refUsageCents": "167641",
+        "refGrossCents": "233360",
+        "solarGrossCents": "233377",
+        "lowGrossCents": "233377",
+        "savingsVsRunnerUpCents": "17",
+        "cheapestCode": "2"
+      },
+      "derivation": [
+        "SAPN 4-decimal AER Figure 2.1 ceiling A$2,333.60 beats 180.10c/day + 41.91c/kWh (A$2,333.77) by 17c -> DMO Ref wins (cheapestCode = 2)"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "AU-DMO-AMOUNT-001: Exact AUD cents parser (0.00..500000.00 AUD) rejecting grouping commas, sub-cent precision, and negative values",
+      "digits": 2,
+      "decimal": ".",
+      "allowGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "50000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,234.56",
+        null
+      ],
+      "extra": [
+        [
+          "145.00",
+          14500
+        ],
+        [
+          "30.50",
+          3050
+        ],
+        [
+          "0.00",
+          0
+        ],
+        [
+          "-5.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ],
+        [
+          "500000.01",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "importKwhField": {
+        "basis": "AU-DMO-FIELD-IMPORT-001: importKwh accepts 0..30000 kWh and retracts selectedNetPayableCents on empty, negative, fractional, comma, or >30000",
+        "field": "importKwh",
+        "outputId": "selectedNetPayableCents",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "3900",
+          126875
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "3900.5",
+            null
+          ],
+          [
+            "30001",
+            null
+          ],
+          [
+            "3,900",
+            null
+          ],
+          [
+            "0",
+            7925
+          ]
+        ]
+      },
+      "exportKwhField": {
+        "basis": "AU-DMO-FIELD-EXPORT-001: exportKwh accepts 0..30000 kWh and retracts solarFitCreditCents on empty, negative, fractional, or >30000",
+        "field": "exportKwh",
+        "outputId": "solarFitCreditCents",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "4500",
+          45000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "4500.25",
+            null
+          ],
+          [
+            "30001",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "30000",
+            300000
+          ]
+        ]
+      },
+      "solarSupplyField": {
+        "basis": "AU-DMO-FIELD-SUPPLY-001: solarSupplyCents accepts 50.00..400.00 c/day and retracts solarSupplyCents on empty, <50.00, >400.00, or 3 decimals",
+        "field": "solarSupplyCents",
+        "outputId": "solarSupplyCents",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "145.00",
+          52925
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "49.99",
+            null
+          ],
+          [
+            "400.01",
+            null
+          ],
+          [
+            "145.005",
+            null
+          ],
+          [
+            "50.00",
+            18250
+          ],
+          [
+            "400.00",
+            146000
+          ]
+        ]
+      },
+      "solarFitField": {
+        "basis": "AU-DMO-FIELD-FIT-001: solarFitCents accepts 0.00..30.00 c/kWh (VIC 0.00c floor) and retracts solarFitCreditCents on empty, negative, >30.00, or 3 decimals",
+        "field": "solarFitCents",
+        "outputId": "solarFitCreditCents",
+        "evaluationDate": "2026-07-01",
+        "valid": [
+          "10.00",
+          45000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.01",
+            null
+          ],
+          [
+            "30.01",
+            null
+          ],
+          [
+            "10.005",
+            null
+          ],
+          [
+            "0.00",
+            0
+          ],
+          [
+            "30.00",
+            135000
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "breakEvenSolarVsLow": {
+        "basis": "AU-DMO-BOUNDARY-BREAKEVEN: At Ausgrid 3,900 kWh default rates, Low-Usage wins at 4,365 kWh export (1) and Solar-Friendly wins at exact CEIL break-even 4,366 kWh (0)",
+        "field": "exportKwh",
+        "outputId": "cheapestCode",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "exportKwh": "4365"
+          },
+          1
+        ],
+        "at": [
+          {
+            "exportKwh": "4366"
+          },
+          0
+        ],
+        "after": [
+          {
+            "exportKwh": "4367"
+          },
+          0
+        ]
+      },
+      "zoneSwitchAusgridToCitiPower": {
+        "basis": "AU-DMO-BOUNDARY-ZONES: Switching NEM distribution zones updates 2026-27 reference annual bills cleanly across Ausgrid (A$1,899.09 at 3,900 kWh), Energex (A$1,987.68 at 4,600 kWh), and CitiPower VDO (A$1,480.56 at 4,000 kWh)",
+        "field": "zone",
+        "outputId": "refGrossCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "zone": "ausgrid",
+            "importKwh": "3900"
+          },
+          189909
+        ],
+        "at": [
+          {
+            "zone": "energex",
+            "importKwh": "4600"
+          },
+          198768
+        ],
+        "after": [
+          {
+            "zone": "citipower",
+            "importKwh": "4000"
+          },
+          148056
+        ]
+      },
+      "creditCarryoverFloorZero": {
+        "basis": "AU-DMO-BOUNDARY-CARRYOVER: Excess GST-free solar FiT credit lowers net payable to A$0.05 at 9,867 kWh export and floors cleanly at A$0.00 from 9,868 kWh onward",
+        "field": "exportKwh",
+        "outputId": "solarNetPayableCents",
+        "evaluationDate": "2026-07-01",
+        "before": [
+          {
+            "importKwh": "1500",
+            "exportKwh": "9867",
+            "solarFitCents": "10.00"
+          },
+          5
+        ],
+        "at": [
+          {
+            "importKwh": "1500",
+            "exportKwh": "9868",
+            "solarFitCents": "10.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "importKwh": "1500",
+            "exportKwh": "12000",
+            "solarFitCents": "10.00"
+          },
+          0
+        ]
+      }
+    }
+  }
+}

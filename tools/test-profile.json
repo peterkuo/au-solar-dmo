@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "澳洲 2026–27 AER DMO（NSW Ausgrid／SE QLD Energex／SA Power Networks）與 ESC VDO（VIC CitiPower／Powercor）住宅電費與太陽能上網電價（FiT）三方案比較試算之桌機雙欄一屏、手機觸控與 A4 列印",
+      "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機直橫向觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "au-solar-dmo-compare",
+      "name": "選擇澳洲配電區並輸入年購電度數、太陽能年賣電度數與市場方案日租／電價／FiT，比較 DMO/VDO 基準價、高 FiT 太陽能方案與低用電方案年淨費、10% GST、AER 基準價差與太陽能損益兩平出口度數",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": {
+            "min": [360, 740],
+            "sample": [390, 844],
+            "max": [1024, 1366]
+          },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 56px，首屏即見目前方案年淨費與三方案橫條比較，無水平溢位",
+          "fallback": "保留完整數值輸入、加減步進與純文字複製區",
+          "reason": "澳洲住戶於手機核對 2026–27 DMO/VDO 電費續約與太陽能 FiT 報價"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": [
+            "touch"
+          ],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": {
+            "min": [740, 360],
+            "sample": [844, 390],
+            "max": [1366, 1024]
+          },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": [
+            "mouse",
+            "keyboard"
+          ],
+          "hardware": [],
+          "orientation": "any",
+          "css": {
+            "min": [640, 480],
+            "sample": [1280, 800],
+            "max": [1920, 1080]
+          },
+          "dpr": [1],
+          "minimum": "1280×800 雙欄一屏收盡，支援 UTF-8 CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026–27 DMO/VDO 基準價、太陽能 FiT 損益兩平與列印留存"
+        }
+      ]
+    }
+  ]
+}

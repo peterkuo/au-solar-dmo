@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "AU-DMO-AMOUNT-001: Exact AUD cents parser (0.00..500000.00 AUD) rejecting grouping commas, sub-cent precision, and negative values",
+      "regional": true
+    },
+    "importKwhField": {
+      "kind": "field",
+      "basis": "AU-DMO-FIELD-IMPORT-001: importKwh accepts 0..30000 kWh and retracts selectedNetPayableCents on empty, negative, fractional, comma, or >30000",
+      "regional": true
+    },
+    "exportKwhField": {
+      "kind": "field",
+      "basis": "AU-DMO-FIELD-EXPORT-001: exportKwh accepts 0..30000 kWh and retracts solarFitCreditCents on empty, negative, fractional, or >30000",
+      "regional": true
+    },
+    "solarSupplyField": {
+      "kind": "field",
+      "basis": "AU-DMO-FIELD-SUPPLY-001: solarSupplyCents accepts 50.00..400.00 c/day and retracts solarSupplyCents on empty, <50.00, >400.00, or 3 decimals",
+      "regional": true
+    },
+    "solarFitField": {
+      "kind": "field",
+      "basis": "AU-DMO-FIELD-FIT-001: solarFitCents accepts 0.00..30.00 c/kWh (VIC 0.00c floor) and retracts solarFitCreditCents on empty, negative, >30.00, or 3 decimals",
+      "regional": true
+    },
+    "breakEvenSolarVsLow": {
+      "kind": "boundary",
+      "basis": "AU-DMO-BOUNDARY-BREAKEVEN: At Ausgrid 3,900 kWh default rates, Low-Usage wins at 4,365 kWh export (1) and Solar-Friendly wins at exact CEIL break-even 4,366 kWh (0)",
+      "regional": true
+    },
+    "zoneSwitchAusgridToCitiPower": {
+      "kind": "boundary",
+      "basis": "AU-DMO-BOUNDARY-ZONES: Switching NEM distribution zones updates 2026-27 reference annual bills cleanly across Ausgrid (A$1,899.09 at 3,900 kWh), Energex (A$1,987.68 at 4,600 kWh), and CitiPower VDO (A$1,480.56 at 4,000 kWh)",
+      "regional": true
+    },
+    "creditCarryoverFloorZero": {
+      "kind": "boundary",
+      "basis": "AU-DMO-BOUNDARY-CARRYOVER: Excess GST-free solar FiT credit lowers net payable to A$0.05 at 9,867 kWh export and floors cleanly at A$0.00 from 9,868 kWh onward",
+      "regional": true
+    }
+  }
+}

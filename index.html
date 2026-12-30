@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-region="AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Australia 2026–27 AER Default Market Offer (DMO 8: Ausgrid NSW, Energex SE QLD, SA Power Networks) &amp; ESC Victorian Default Offer (VDO: CitiPower, Powercor) Electricity Plan &amp; Solar Feed-in Tariff (FiT) Comparator with break-even export kWh offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Australia Electricity &amp; Solar FiT Comparator (2026–27 DMO / VDO)">
+  <meta property="og:description" content="Compare 2026–27 AER DMO &amp; ESC VDO Reference Prices against Solar-Friendly High-FiT and Low-Usage market offers with exact break-even solar export kWh 100% offline.">
+  <title>Australia Electricity &amp; Solar FiT Comparator (DMO / VDO)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="AU">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+          <strong id="appTitle" data-text="appTitle">AU Solar &amp; DMO</strong>
+          <span class="region-pill" data-text="regionBadge">AU · DMO / VDO</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo previous step" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo next step" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; Settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">2026–27 AER DMO / ESC VDO checkpoint (1 July 2027) reached. Verify latest 2027–28 determinations on aer.gov.au and esc.vic.gov.au.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Saved settings use a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">Estimated Annual Net Bill (Incl. 10% GST · After GST-Free Solar FiT)</span>
+            <span id="statusPill" class="status-pill" data-status="solar">Lowest Net Plan</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="heroBillOut" class="num" dir="ltr">A$1,268.75/yr</output>
+            <span id="heroSubOut" class="sub-metric num">A$317.19/qtr (A$105.73/mo) · Solar Market Offer · Ausgrid (NSW · DMO A$1,899)</span>
+          </div>
+
+          <div class="compare-bars">
+            <div class="bars-title" data-text="barsHeading">Annual Net Bill Comparison (365-Day Supply + Usage − Solar FiT)</div>
+            <div id="barRowSolar" class="bar-row is-selected">
+              <span class="bar-label" data-text="barSolarLabel">Solar Market Offer</span>
+              <div class="bar-track"><span id="barSolarFill" class="bar-fill bar-solar" style="width:67%"></span></div>
+              <strong id="barSolarVal" class="bar-val num" dir="ltr">A$1,268.75/yr (A$317.19/qtr)</strong>
+            </div>
+            <div id="barRowLow" class="bar-row">
+              <span class="bar-label" data-text="barLowLabel">Low-Usage Plan</span>
+              <div class="bar-track"><span id="barLowFill" class="bar-fill bar-low" style="width:67%"></span></div>
+              <strong id="barLowVal" class="bar-val num" dir="ltr">A$1,277.50/yr (A$319.38/qtr)</strong>
+            </div>
+            <div id="barRowRef" class="bar-row">
+              <span class="bar-label" data-text="barRefLabel">2026–27 DMO/VDO</span>
+              <div class="bar-track"><span id="barRefFill" class="bar-fill bar-ref" style="width:100%"></span></div>
+              <strong id="barRefVal" class="bar-val num" dir="ltr">A$1,899.09/yr (A$474.77/qtr)</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiRefPctLabel">AER / ESC Ref Price %</span>
+              <strong id="refPctOut" class="num" dir="ltr">9.49% less</strong>
+              <small id="refPctSub" class="cell-sub num">9.49% less than 2026–27 DMO (A$1,899.00 at 3,900 kWh, excl. FiT)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiFitLabel">Solar FiT Credit (GST-Free)</span>
+              <strong id="fitOut" class="num" dir="ltr">−A$450.00/yr</strong>
+              <small id="fitSub" class="cell-sub num">4,500 kWh × 10.00¢/kWh · Gross A$1,718.75 (10% GST: A$156.25)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiBreakEvenLabel">Solar vs Low Break-Even</span>
+              <strong id="breakEvenOut" class="num" dir="ltr">~4,366 kWh/yr</strong>
+              <small id="breakEvenSub" class="cell-sub num">Export &gt; ~4,366 kWh/yr (est., ±1¢ rounding at tie) for Solar Offer to beat Low-Usage</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiSupplyLabel">365-Day Supply + Usage</span>
+              <strong id="supplyUsageOut" class="num" dir="ltr">A$1,718.75/yr</strong>
+              <small id="supplyUsageSub" class="cell-sub num">Supply A$529.25 + Usage A$1,189.50 (incl. A$156.25 GST)</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">Exact BigInt AUD cents (HALF_UP) · 10% GST on grid imports · GST-free solar FiT</p>
+          <div class="trace-meta">
+            <span data-text="traceLabel">Active ruleset:</span>
+            <code id="traceRuleVal" dir="ltr">au-dmo-vdo-2026-27 · 2026-07-01</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">Include my kWh usage, tariff quotes &amp; # link when sharing</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">Share</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">Copy</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Print</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">Select and copy the Australia electricity &amp; solar summary:</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Close</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field presets-field">
+            <span class="label" data-text="presetLabel">Quick 2026–27 Australian Household Profiles</span>
+            <div class="preset-grid" role="group">
+              <button id="presetNswSolarBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetNswSolar">NSW Solar · 3.9k/4.5k</button>
+              <button id="presetNswNoSolarBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetNswNoSolar">NSW No Solar · 3.9k</button>
+              <button id="presetQldSolarBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetQldSolar">QLD Solar · 4.6k/5.5k</button>
+              <button id="presetVicSolarBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetVicSolar">VIC VDO · 4.0k/3.0k</button>
+            </div>
+          </div>
+
+          <div class="inline-meta-grid">
+            <div class="field">
+              <label for="zoneSelect" class="label" data-text="zoneLabel">Distribution Zone (2026–27 DMO / VDO)</label>
+              <select id="zoneSelect" class="select-input">
+                <option value="ausgrid" data-text="zoneAusgrid" selected>Ausgrid (NSW · DMO A$1,899)</option>
+                <option value="energex" data-text="zoneEnergex">Energex (SE QLD · DMO A$1,988)</option>
+                <option value="sapn" data-text="zoneSapn">SA Power Networks (SA · DMO A$2,334)</option>
+                <option value="citipower" data-text="zoneCitipower">CitiPower (VIC · VDO A$1,481)</option>
+                <option value="powercor" data-text="zonePowercor">Powercor (VIC · VDO A$1,633)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <span class="label" data-text="planLabel">Selected / Highlighted Plan</span>
+              <div class="seg-row-3" role="group">
+                <button type="button" class="seg-btn" data-selected-plan="ref" aria-pressed="false" data-text="planRefBtn">DMO/VDO Ref</button>
+                <button type="button" class="seg-btn" data-selected-plan="solar" aria-pressed="true" data-text="planSolarBtn">Solar Offer</button>
+                <button type="button" class="seg-btn" data-selected-plan="low" aria-pressed="false" data-text="planLowBtn">Low-Usage</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="usage-box">
+            <div class="num-grid">
+              <div class="field">
+                <label for="importKwhInput" class="label" data-text="importKwhLabel">Annual Grid Import (kWh/yr)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="importKwhDown" type="button" aria-label="-250 kWh import">−250</button>
+                  <input size="1" id="importKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="30000" value="3900" dir="ltr">
+                  <button id="importKwhUp" type="button" aria-label="+250 kWh import">+250</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="exportKwhInput" class="label" data-text="exportKwhLabel">Annual Solar Export (kWh/yr · 0 = none)</label>
+                <div class="stepper ck-ltr-field" dir="ltr">
+                  <button id="exportKwhDown" type="button" aria-label="-250 kWh solar export">−250</button>
+                  <input size="1" id="exportKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="30000" value="4500" dir="ltr">
+                  <button id="exportKwhUp" type="button" aria-label="+250 kWh solar export">+250</button>
+                </div>
+              </div>
+            </div>
+            <small id="zoneRateHint" class="field-hint num">DMO ref: 166.2289¢/day + 33.1372¢/kWh (model 3,900 kWh = A$1,899.00) · IPART NSW FiT 3.4–6.5¢/kWh</small>
+          </div>
+
+          <div class="plan-box plan-box-solar">
+            <span class="label" data-text="solarPlanHeading">Solar-Friendly Market Offer (High FiT · Incl. 10% GST Supply/Usage)</span>
+            <div class="rate-grid-3">
+              <div class="field">
+                <label for="solarSupplyInput" class="mini-label" data-text="supplyLabel">Supply (¢/day)</label>
+                <div class="stepper compact-stepper ck-ltr-field" dir="ltr">
+                  <button id="solarSupplyDown" type="button" aria-label="-5 cents per day supply">−</button>
+                  <input size="1" id="solarSupplyInput" type="text" inputmode="decimal" autocomplete="off" data-min="50.00" data-max="400.00" value="145.00" dir="ltr">
+                  <button id="solarSupplyUp" type="button" aria-label="+5 cents per day supply">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="solarUsageInput" class="mini-label" data-text="usageLabel">Usage (¢/kWh)</label>
+                <div class="stepper compact-stepper ck-ltr-field" dir="ltr">
+                  <button id="solarUsageDown" type="button" aria-label="-1 cent per kWh usage">−</button>
+                  <input size="1" id="solarUsageInput" type="text" inputmode="decimal" autocomplete="off" data-min="10.00" data-max="80.00" value="30.50" dir="ltr">
+                  <button id="solarUsageUp" type="button" aria-label="+1 cent per kWh usage">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="solarFitInput" class="mini-label" data-text="fitLabel">Solar FiT (¢/kWh)</label>
+                <div class="stepper compact-stepper ck-ltr-field" dir="ltr">
+                  <button id="solarFitDown" type="button" aria-label="-1 cent per kWh solar FiT">−</button>
+                  <input size="1" id="solarFitInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="30.00" value="10.00" dir="ltr">
+                  <button id="solarFitUp" type="button" aria-label="+1 cent per kWh solar FiT">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="plan-box plan-box-low">
+            <span class="label" data-text="lowPlanHeading">Low-Usage / Value Market Plan (Low Supply/Usage · Standard FiT)</span>
+            <div class="rate-grid-3">
+              <div class="field">
+                <label for="lowSupplyInput" class="mini-label" data-text="supplyLabel">Supply (¢/day)</label>
+                <div class="stepper compact-stepper ck-ltr-field" dir="ltr">
+                  <button id="lowSupplyDown" type="button" aria-label="-5 cents per day low plan supply">−</button>
+                  <input size="1" id="lowSupplyInput" type="text" inputmode="decimal" autocomplete="off" data-min="50.00" data-max="400.00" value="110.00" dir="ltr">
+                  <button id="lowSupplyUp" type="button" aria-label="+5 cents per day low plan supply">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="lowUsageInput" class="mini-label" data-text="usageLabel">Usage (¢/kWh)</label>
+                <div class="stepper compact-stepper ck-ltr-field" dir="ltr">
+                  <button id="lowUsageDown" type="button" aria-label="-1 cent per kWh low plan usage">−</button>
+                  <input size="1" id="lowUsageInput" type="text" inputmode="decimal" autocomplete="off" data-min="10.00" data-max="80.00" value="26.50" dir="ltr">
+                  <button id="lowUsageUp" type="button" aria-label="+1 cent per kWh low plan usage">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="lowFitInput" class="mini-label" data-text="fitLabel">Solar FiT (¢/kWh)</label>
+                <div class="stepper compact-stepper ck-ltr-field" dir="ltr">
+                  <button id="lowFitDown" type="button" aria-label="-1 cent per kWh low plan FiT">−</button>
+                  <input size="1" id="lowFitInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="30.00" value="3.50" dir="ltr">
+                  <button id="lowFitUp" type="button" aria-label="+1 cent per kWh low plan FiT">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Settings</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="lang-row" hidden>
+      <label for="language" data-text="language">Language</label>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Share app link</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Official 2026–27 AER DMO 8 &amp; ESC VDO Reference Prices &amp; Solar FiT Rules</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">GST Treatment, Reference Price %, Credit Carryover &amp; Exclusions</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Legal Disclaimer &amp; Local Privacy</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="au-solar-dmo.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=au-solar-dmo&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
