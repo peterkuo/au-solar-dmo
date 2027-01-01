@@ -86,19 +86,27 @@ test('Australia 2026-27 AER DMO & ESC VDO reference prices, GST, Solar FiT & bre
   assert.equal(atBe.cheapestPlan, 'solar');
   assert.equal(atBe.savingsVsRunnerUpCents, 4);
 
-  // 3. ESC VDO CitiPower exact 2026-27 flat tariff ($1.2114/day + $0.2596/kWh = $1,480.56 -> $1,481)
-  const citi = computeSolarDmoPlan({ zone: 'citipower', selectedPlan: 'ref', importKwh: 4000, exportKwh: 0 });
+  // 3. ESC VDO CitiPower exact 2026-27 flat tariff ($1.2114/day + $0.2596/kWh = $1,480.56, ~A$1,481 headline)
+  const citi = computeSolarDmoPlan({
+    zone: 'citipower', selectedPlan: 'ref', importKwh: 4000, exportKwh: 0,
+    solarSupplyHc: 12114, solarUsageHc: 2596, solarFitHc: 0
+  });
   assert.equal(citi.isVdo, true);
-  assert.equal(citi.officialRefCents, 148100);
+  assert.equal(citi.officialRefCents, 148056);
   assert.equal(citi.refSupplyCents, 44216);
   assert.equal(citi.refUsageCents, 103840);
   assert.equal(citi.refGrossCents, 148056);
+  assert.equal(citi.solarVsRefBps, 0);
 
-  // 4. ESC VDO Powercor exact 2026-27 flat tariff ($1.3805/day + $0.2822/kWh = $1,632.68 -> $1,633)
-  const pwr = computeSolarDmoPlan({ zone: 'powercor', selectedPlan: 'ref', importKwh: 4000, exportKwh: 0 });
+  // 4. ESC VDO Powercor exact 2026-27 flat tariff ($1.3805/day + $0.2822/kWh = $1,632.68, ~A$1,633 headline)
+  const pwr = computeSolarDmoPlan({
+    zone: 'powercor', selectedPlan: 'ref', importKwh: 4000, exportKwh: 0,
+    solarSupplyHc: 13805, solarUsageHc: 2822, solarFitHc: 0
+  });
   assert.equal(pwr.isVdo, true);
-  assert.equal(pwr.officialRefCents, 163300);
+  assert.equal(pwr.officialRefCents, 163268);
   assert.equal(pwr.refGrossCents, 163268);
+  assert.equal(pwr.solarVsRefBps, 0);
 
   // 5. SAPN 4-decimal Figure 2.1 ceiling (A$2,333.60) beats 180.10c/day + 41.91c/kWh (A$2,333.77)
   const sapnRef = computeSolarDmoPlan({

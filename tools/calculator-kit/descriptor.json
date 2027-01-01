@@ -17,19 +17,19 @@
     "reviewDue": "2027-07-01",
     "authority": "Australian Energy Regulator (AER) & Essential Services Commission (ESC Victoria)",
     "officialUrl": "https://www.aer.gov.au/industry/registers/determinations/default-market-offer-prices-2026-27",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Australia/Sydney",
     "sources": [
-      "Australian Energy Regulator (AER) Default Market Offer (DMO 8) 2026–27 Final Determination Figure 2.1 (effective 1 July 2026 – 30 June 2027, aer.gov.au/system/files/2026-05/AER%20-%20Final%20determination%20-%20Default%20market%20offer%202026%E2%80%9327.pdf): Residential flat-rate annual reference prices and 4-decimal incl. 10% GST component ceilings (without controlled load): Ausgrid (NSW) A$1,899 at 3,900 kWh/yr (166.2289¢/day + 33.1372¢/kWh); Energex (SE QLD) A$1,988 at 4,600 kWh/yr (192.0159¢/day + 27.9744¢/kWh); SA Power Networks (SA) A$2,334 at 4,000 kWh/yr (180.0512¢/day + 41.9103¢/kWh).",
-      "Essential Services Commission (ESC) Victorian Default Offer (VDO) 2026–27 Final Decision (effective 1 July 2026 – 30 June 2027, esc.vic.gov.au/electricity-and-gas/prices-tariffs-and-benchmarks/victorian-default-offer/victorian-default-offer-price-review-2026-27): Fixed domestic flat tariffs (incl. 10% GST, 4,000 kWh/yr model usage): CitiPower A$1.2114/day (121.1400¢/day) + A$0.2596/kWh (25.9600¢/kWh) = A$1,481/yr; Powercor A$1.3805/day (138.0500¢/day) + A$0.2822/kWh (28.2200¢/kWh) = A$1,633/yr.",
-      "ESC Victoria Solar Feed-in Tariff Deregulation (effective 1 July 2025, maintained for 2026–27, esc.vic.gov.au): Following amendments to the Electricity Industry Act 2000, ESC no longer sets a regulated minimum solar FiT; retailers set their own FiT rates subject only to a 0.00¢/kWh floor (cannot be negative).",
-      "IPART NSW Solar Feed-in Tariff Benchmark 2026–27 (ipart.nsw.gov.au): Non-mandatory all-day flat benchmark range of 3.4 to 6.5¢/kWh (down from 4.8–7.3¢/kWh in 2025–26). ATO GST guidance (ato.gov.au): Residential supply and usage tariffs include 10% GST (1/11th of gross grid charges); solar FiT credits are GST-free for standard residential households not registered for GST and do not reduce the GST payable on grid imports."
+      "Australian Energy Regulator (AER) Default Market Offer (DMO 8) 2026–27 Final Determination Figure 2.1 & Legislative Instrument F2026L00643 (effective 1 July 2026 – 30 June 2027, aer.gov.au / legislation.gov.au): Residential flat-rate annual reference prices and 4-decimal incl. 10% GST component ceilings (without controlled load): Ausgrid (NSW) A$1,899 at 3,900 kWh/yr (166.2289¢/day + 33.1372¢/kWh); Energex (SE QLD) A$1,988 at 4,600 kWh/yr (192.0159¢/day + 27.9744¢/kWh); SA Power Networks (SA) A$2,334 at 4,000 kWh/yr (180.0512¢/day + 41.9103¢/kWh).",
+      "Essential Services Commission (ESC) Victorian Default Offer (VDO) 2026–27 Final Decision & Victoria Government Gazette S273 (28 May 2026, effective 1 July 2026 – 30 June 2027, esc.vic.gov.au): Fixed domestic flat tariffs (incl. 10% GST, 4,000 kWh/yr model usage): CitiPower A$1.2114/day (121.1400¢/day) + A$0.2596/kWh (25.9600¢/kWh) = A$1,480.56/yr (~A$1,481 headline); Powercor A$1.3805/day (138.0500¢/day) + A$0.2822/kWh (28.2200¢/kWh) = A$1,632.68/yr (~A$1,633 headline). Per ESC Guideline: Advertising energy prices, VDO % comparison uses exact estimated VDO cost at 4,000 kWh (148,056c / 163,268c) so an offer matching VDO rates reports 0.00%.",
+      "ESC Victoria Solar Feed-in Tariff Deregulation (effective 1 July 2025, maintained for 2026–27, esc.vic.gov.au): Following amendments to the Electricity Industry Act 2000, ESC no longer sets a regulated minimum solar FiT; retailers set their own FiT rates subject only to a 0.00¢/kWh floor (cannot be negative). SE QLD (Energex) and SA (ESCOSA) are similarly deregulated (retailer-set); QCA's 2026–27 regulated FiT (6.006¢/kWh) applies only to regional Ergon Energy QLD.",
+      "IPART NSW Solar Feed-in Tariff Benchmark 2026–27 (ipart.nsw.gov.au): Non-mandatory all-day flat benchmark range of 3.4 to 6.5¢/kWh (down from 4.8–7.3¢/kWh in 2025–26). ATO GST guidance & GST Act 1999 §§9-5, 9-70, 9-75 (ato.gov.au / legislation.gov.au): Residential supply and usage tariffs include 10% GST (1/11th of gross grid charges); solar FiT credits are GST-free for standard residential households not registered for GST and do not reduce the GST payable on grid imports."
     ],
     "exclusions": [
-      "Models single-rate residential electricity plans (without controlled load) across five NEM distribution zones (Ausgrid NSW, Energex SE QLD, SA Power Networks SA, CitiPower VIC, Powercor VIC) for 2026–27. Excludes Time-of-Use (TOU) tariffs, Solar Sharer Offer (SSO) structures, demand charges, controlled load circuits, tiered/stepped FiT caps (e.g. first X kWh/day at higher FiT), virtual power plant (VPP) bonuses, Endeavour/Essential Energy NSW, AusNet/Jemena/United Energy VIC, WA (Synergy), NT, TAS, and ACT."
+      "Models single-rate residential electricity plans (without controlled load) across five NEM distribution zones (Ausgrid NSW, Energex SE QLD, SA Power Networks SA, CitiPower VIC, Powercor VIC) for 2026–27. Excludes Time-of-Use (TOU) tariffs, Solar Sharer Offer (SSO) structures, demand charges, controlled load circuits, tiered/stepped FiT caps (e.g. first X kWh/day at higher FiT), virtual power plant (VPP) bonuses, Endeavour/Essential Energy NSW, AusNet/Jemena/United Energy VIC, Ergon Energy regional QLD, WA (Synergy), NT, TAS, and ACT."
     ],
     "assumptions": [
-      "All AUD amounts are computed in exact integer Australian cents (1 AUD = 100c, BigInt, HALF_UP per component: 365-day supply charge, annual usage charge, 1/11th embedded GST on gross grid charges, GST-free solar FiT credit for standard residential households not registered for GST, monthly ÷12, quarterly ÷4). Under the federal AER Electricity Retail Code (NSW/QLD/SA DMO) and Victoria's ESC VDO framework, each market plan's % below/above Reference Price is calculated unconditionally at the zone's official model annual usage excluding solar FiT credits. Reference bills use exact 4-decimal incl. GST component ceilings from AER DMO 8 Final Determination Figure 2.1 (0.0001¢ integer scale) and ESC VDO 2026–27 fixed tariffs. Net Payable floors at A$0.00; excess credit carries over or is refunded per retailer terms. Break-even solar export kWh uses CEIL rounding as an approximate crossover (±1¢ per-component rounding at exact ties)."
+      "All AUD amounts are computed in exact integer Australian cents (1 AUD = 100c, BigInt, HALF_UP per component: 365-day supply charge, annual usage charge, 1/11th embedded GST on gross grid charges, GST-free solar FiT credit for standard residential households not registered for GST, monthly ÷12, quarterly ÷4). Under the federal AER Electricity Retail Code (NSW/QLD/SA DMO), each market plan's % below/above Reference Price is calculated unconditionally at the zone's official model annual usage against AER's separately published annual comparison price (A$1,899 / A$1,988 / A$2,334), excluding solar FiT credits. Under Victoria's ESC VDO framework (Advertising energy prices guideline), % difference is computed against exact VDO cost at 4,000 kWh (CitiPower A$1,480.56 / Powercor A$1,632.68) so VDO-identical rates equal 0.00%. Reference bills use exact 4-decimal incl. GST component ceilings from AER DMO 8 Final Determination Figure 2.1 (0.0001¢ integer scale) and ESC VDO 2026–27 fixed tariffs. Net Payable floors at A$0.00; excess credit carries over or is refunded per retailer terms. Break-even solar export kWh uses CEIL rounding as an approximate crossover (±1¢ per-component rounding at exact ties)."
     ]
   },
   "ruleSets": [
@@ -267,14 +267,14 @@
         },
         "citipower": {
           "modelKwh": "4000",
-          "officialRefCents": "148100",
+          "officialRefCents": "148056",
           "refSupplyTtc": "1211400",
           "refUsageTtc": "259600",
           "isVdo": "1"
         },
         "powercor": {
           "modelKwh": "4000",
-          "officialRefCents": "163300",
+          "officialRefCents": "163268",
           "refSupplyTtc": "1380500",
           "refUsageTtc": "282200",
           "isVdo": "1"
@@ -1698,7 +1698,8 @@
       "AU-DMO-14-NO-BREAKEVEN-LOWER-FIT",
       "AU-DMO-15-REF-WINS-EXPENSIVE-MARKET",
       "AU-DMO-16-MAX-BOUNDARY-30000-KWH",
-      "AU-DMO-17-SAPN-4DECIMAL-BEATS-MARKET"
+      "AU-DMO-17-SAPN-4DECIMAL-BEATS-MARKET",
+      "AU-DMO-18-POWERCOR-VDO-PARITY"
     ]
   },
   "acceptance": {

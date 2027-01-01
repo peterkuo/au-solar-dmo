@@ -236,18 +236,20 @@
       },
       "expected": {
         "isVdo": "1",
-        "officialRefCents": "148100",
+        "officialRefCents": "148056",
         "refSupplyCents": "44216",
         "refUsageCents": "103840",
         "refGrossCents": "148056",
         "refGstCents": "13460",
         "solarNetPayableCents": "115975",
+        "solarVsRefBps": "-546",
         "lowNetPayableCents": "114675",
+        "lowVsRefBps": "-1849",
         "breakEvenExportKwh": "3217",
         "cheapestCode": "1"
       },
       "derivation": [
-        "ESC VDO CitiPower 2026-27 exact flat tariff: 365*121.14c = 44,216c + 4,000*25.96c = 103,840c = 148,056c (A$1,480.56 -> A$1,481)"
+        "ESC VDO CitiPower 2026-27 exact flat tariff: 365*121.14c = 44,216c + 4,000*25.96c = 103,840c = 148,056c (A$1,480.56, ~A$1,481 headline); Solar -5.46% vs VDO, Low -18.49% vs VDO"
       ]
     },
     {
@@ -273,7 +275,7 @@
       },
       "expected": {
         "isVdo": "1",
-        "officialRefCents": "163300",
+        "officialRefCents": "163268",
         "refSupplyCents": "50388",
         "refUsageCents": "112880",
         "refGrossCents": "163268",
@@ -284,7 +286,7 @@
         "cheapestCode": "0"
       },
       "derivation": [
-        "ESC VDO Powercor 2026-27 exact flat tariff: 365*138.05c = 50,388c + 4,000*28.22c = 112,880c = 163,268c (A$1,632.68 -> A$1,633); Solar beats Low at 4,000 kWh export"
+        "ESC VDO Powercor 2026-27 exact flat tariff: 365*138.05c = 50,388c + 4,000*28.22c = 112,880c = 163,268c (A$1,632.68, ~A$1,633 headline); Solar beats Low at 4,000 kWh export"
       ]
     },
     {
@@ -446,13 +448,15 @@
         "refNetRawCents": "148056",
         "solarNetRawCents": "148056",
         "lowNetRawCents": "148056",
+        "solarVsRefBps": "0",
+        "lowVsRefBps": "0",
         "savingsVsRunnerUpCents": "0",
         "breakEvenStatus": "1",
         "breakEvenExportKwh": "0",
         "cheapestCode": "3"
       },
       "derivation": [
-        "Identical rates across all 3 plans -> exact tie at A$1,480.56 (cheapestCode = 3)"
+        "Identical CitiPower VDO flat rates across all 3 plans -> exact tie at A$1,480.56 (cheapestCode = 3) and 0.00% diff vs VDO (solarVsRefBps = 0, lowVsRefBps = 0)"
       ]
     },
     {
@@ -542,12 +546,12 @@
         "refNetRawCents": "148056",
         "solarGrossCents": "198400",
         "lowGrossCents": "182750",
-        "solarVsRefBps": "3396",
+        "solarVsRefBps": "3400",
         "bestSavingsVsRefCents": "0",
         "cheapestCode": "2"
       },
       "derivation": [
-        "Both market quotes exceed CitiPower VDO A$1,480.56 (+33.96% and +23.40% above VDO) -> VDO Reference wins (cheapestCode = 2)"
+        "Both market quotes exceed CitiPower VDO A$1,480.56 (+34.00% and +23.43% above VDO) -> VDO Reference wins (cheapestCode = 2)"
       ]
     },
     {
@@ -614,6 +618,45 @@
       },
       "derivation": [
         "SAPN 4-decimal AER Figure 2.1 ceiling A$2,333.60 beats 180.10c/day + 41.91c/kWh (A$2,333.77) by 17c -> DMO Ref wins (cheapestCode = 2)"
+      ]
+    },
+    {
+      "id": "AU-DMO-18-POWERCOR-VDO-PARITY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "au-dmo-vdo-2026-27",
+      "evaluationDate": "2026-07-01",
+      "sourceRefs": [
+        "ESC-VDO-2026-27-Powercor-138.05c-28.22c-1632.68AUD",
+        "ESC-Advertising-Energy-Prices-Guideline-VDO-Parity"
+      ],
+      "input": {
+        "zone": "powercor",
+        "selectedPlan": "solar",
+        "importKwh": "4000",
+        "exportKwh": "17000",
+        "solarSupplyCents": "138.05",
+        "solarUsageCents": "28.22",
+        "solarFitCents": "10.00",
+        "lowSupplyCents": "138.05",
+        "lowUsageCents": "28.22",
+        "lowFitCents": "0.00"
+      },
+      "expected": {
+        "isVdo": "1",
+        "officialRefCents": "163268",
+        "refGrossCents": "163268",
+        "solarGrossCents": "163268",
+        "solarGstCents": "14843",
+        "solarFitCreditCents": "170000",
+        "solarNetPayableCents": "0",
+        "solarCreditCarryoverCents": "6732",
+        "solarVsRefBps": "0",
+        "lowVsRefBps": "0",
+        "cheapestCode": "0"
+      },
+      "derivation": [
+        "Powercor VDO exact parity (138.05c/day + 28.22c/kWh at 4,000 kWh = A$1,632.68): solarVsRefBps = 0 (0.00% equal); 17,000 kWh * 10c = A$1,700.00 FiT -> A$0.00 payable, A$67.32 excess credit; GST on gross = round(163268/11) = A$148.43"
       ]
     }
   ],

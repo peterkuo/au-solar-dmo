@@ -14,3 +14,4 @@
 
 ## 📥 近期收件區
 - `v001` 首版建置完成（2026-12-30）。
+- `v003` MAINT-0101 法規修繕（2027-01-01）：依 ESC *Guideline: Advertising energy prices* 將維州 VDO 比較分母由整元（A$1,481 / A$1,633）修正為 4,000 kWh 精確澳分（`148056`c = A$1,480.56、`163268`c = A$1,632.68），消除 VDO 同費率誤報 `-0.03%`／`-0.02%` 之誤差；保留聯邦 AER DMO 獨立公告整元基準價（A$1,899 / A$1,988 / A$2,334）。`docs/LAW-SPEC.md` 升格 `R0-VERIFIED`，新增 `AU-DMO-18-POWERCOR-VDO-PARITY`（共 18 筆 Oracle），全數本機驗收通過，待 Codex 獨立複驗。

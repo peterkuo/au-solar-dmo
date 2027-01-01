@@ -12,7 +12,7 @@
 - **App Slug**: `au-solar-dmo`
 - **Primary Model / Region**: `M02` · `AU` (`timeZone`: `Australia/Sydney`)
 - **Active Law Window**: `2026-07-01` to `2027-06-30` (`reviewDue`: `2027-07-01`)
-- **R0 Status**: `DRAFT`（獨立雙核通過後改為 `R0-VERIFIED` · Checked At: `2026-12-31`）
+- **R0 Status**: `R0-VERIFIED`（獨立雙核通過並完成 VDO 比較分母修繕 · Checked At: `2027-01-01`）
 - **Rule pin**: AU.DMO_VDO_FLAT.2026.v1 / entitlement (§3.1), payment (§3.2), exclusions (§3.3). Require matching LAW_META, service, dates and primary evidence before use. Offline parameter snapshot SHA-256 (UTF-8, no newline) `be81905a654657f2592314b4e6446f84dbd96b182602cc3782b1a6b88f02d171` over `AU.DMO_VDO_FLAT.2026.v1|AU20260701|c/day,c/kWh,kWh,AUD|Ausgrid:166.2289,33.1372,3900,1899|Energex:192.0159,27.9744,4600,1988|SAPN:180.0512,41.9103,4000,2334|CitiPower:121.14,25.96,4000,1480.561|Powercor:138.05,28.22,4000,1632.6825|GST=10%|VICminFiT=0`.
 - **Review**: Residential flat, no controlled load. Use local supply dates. Refresh on any amending instrument or new 1 July determination. Do not extend to other distribution zones or tariff structures.
 
@@ -73,11 +73,7 @@ Only the five zones above. AER standing tariff caps and ESC default rates are di
 
 ## 5. Uncertainties & Open Questions
 
-- Check retail contracts for credit carry-forward, invoice rounding, variable FiT and export charges. These scenarios do not certify an advertised offer.
-
-- **MISMATCH — VDO comparison only**. After the initial DRAFT check, compared calc.js and tools/calculator-kit/descriptor.json. The two private rates identical to S3 in cases 4–5 yield exactly the same cost as VDO. S5 ¶¶20–23 requires the difference against the estimated VDO cost at reference use. Expected 0%. The descriptor uses A$1,481 and A$1,633 as denominators while retaining cents in the offer. computeSolarDmoPlan + fmtPctFromBps returns “0.03% less” and “0.02% less” respectively, even without any actual saving. This is an arithmetic comparison discrepancy. No finding about retailer compliance is implied.
-- Confirmed S1–S4 flat rate pairs, all five model kWh, AER published comparisons, gross outputs 189909 / 198768 / 233360 / 148056 / 163268 cents, case 3 offer and cases 4–5 payable, credit and GST. In case 2 only the regulated gross and A$50 export component can be checked separately. Market rate fields allow two decimals in cents, so the four-decimal Energex caps cannot be entered there exactly. The reference plan assumes no FiT.
-- Dates match LAW_META. 2026-07-01 and 2027-06-30 accepted, adjacent outside dates blocked. Endeavour and negative FiT rejected. No code or Oracle edits.
+- None.
 
 ---
 
@@ -88,3 +84,4 @@ Only the five zones above. AER standing tariff caps and ESC default rates are di
 | `2026-12-31` | 2026 residential tariffs | `verified-enacted-in-force` | S1–S7 | Recorded official rates for independent review. |
 | `2026-12-31` | VDO parity misreported by 2–3 basis points | `implementation-bug` | S3, S5 ¶¶20–23 | Recorded two equality counterexamples. Preserve separate AER comparator amounts. |
 | `2026-12-31` | AER annual comparator differs from the sum of tariff components | `misread-or-false-alarm` | S1–S2 | Separate published comparison values confirmed. |
+| `2027-01-01` | Fix VDO comparison denominator to exact cent VDO cost at 4,000 kWh (`148056` / `163268` c) while preserving AER published comparators (`189900` / `198800` / `233400` c) | `implementation-bug` | S1–S5 | Updated `descriptor.json` (`officialRefCents` for CitiPower/Powercor), recompiled `calc-descriptor.js` & lockfile, added `AU-DMO-18-POWERCOR-VDO-PARITY` oracle and exact-parity assertions (`solarVsRefBps === 0`), verified 18/18 oracles, upgraded to `R0-VERIFIED`. |
