@@ -874,3 +874,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
   .stepper input[inputmode] { min-height: 32px; border: 1px solid #cfd5da }
   .select-input { min-height: 32px }
 }
+
+.share-result-bar { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.share-result-bar button { min-height: 44px; padding: .45rem .9rem; }
